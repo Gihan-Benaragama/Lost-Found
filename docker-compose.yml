@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lostfound
+      POSTGRES_USER: lostfound
+      POSTGRES_PASSWORD: lostfound
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lostfound"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/lostfound
+      DB_USER: lostfound
+      DB_PASSWORD: lostfound
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: admin@lostfound.com
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      MAIL_CONSOLE: "true"
+
+volumes:
+  dbdata:

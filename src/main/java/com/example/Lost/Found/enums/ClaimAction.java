@@ -1,0 +1,6 @@
+package com.example.Lost.Found.enums;
+
+public enum ClaimAction {
+    SUBMITTED, APPROVED, REJECTED, AUTO_REJECTED, CANCELLED, REVOKED,
+    CLAIMER_CONFIRMED, FINDER_CONFIRMED, COMPLETED
+}

@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/lostfound}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USER:no-reply@localhost}
+    password: ${MAIL_PASS:unused}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  mail:
+    console: ${MAIL_CONSOLE:false}
+    brevo-api-key: ${BREVO_API_KEY:}
+    from: ${MAIL_FROM:}
+  jwt:
+    secret: ${JWT_SECRET}
+    access-expiration-ms: 900000
+    refresh-expiration-days: 7
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  private-upload-dir: ${PRIVATE_UPLOAD_DIR:private-uploads}
+  admin:
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
